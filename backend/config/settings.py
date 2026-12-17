@@ -270,6 +270,3 @@ if not DEBUG:
     )
     SECURE_HSTS_PRELOAD = _get_bool_env('DJANGO_SECURE_HSTS_PRELOAD', False)
     SECURE_CONTENT_TYPE_NOSNIFF = True
-
-# Temporary one-time admin bootstrap secret (leave unset after initial admin creation)
-ADMIN_BOOTSTRAP_SECRET = os.getenv('ADMIN_BOOTSTRAP_SECRET', '').strip()

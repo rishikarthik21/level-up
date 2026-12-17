@@ -54,17 +54,6 @@ class RegisterSerializer(serializers.Serializer):
         )
 
 
-class AdminBootstrapSerializer(RegisterSerializer):
-    """Validates and creates the initial Django superuser account."""
-
-    def create(self, validated_data):
-        return User.objects.create_superuser(
-            username=validated_data['username'],
-            email=validated_data['email'],
-            password=validated_data['password'],
-        )
-
-
 class LoginSerializer(serializers.Serializer):
     username = serializers.CharField(trim_whitespace=True)
     password = serializers.CharField(
